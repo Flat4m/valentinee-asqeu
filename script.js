@@ -22,40 +22,61 @@ envelope.addEventListener("click", () => {
 
 // Logic to move the NO btn
 
-noBtn.addEventListener("mouseover", () => {
-    const min = 200;
-    const max = 200;
+// noBtn.addEventListener("mouseover", () => {
+//     const min = 150;
+//     const max = 150;
 
-    const distance = Math.random() * (max - min) + min;
-    const angle = Math.random() * Math.PI * 2;
+//     const distance = Math.random() * (max - min) + min;
+//     const angle = Math.random() * Math.PI * 2;
 
-    const moveX = Math.cos(angle) * distance;
-    const moveY = Math.sin(angle) * distance;
+//     let moveX = Math.cos(angle) * distance;
+//     let moveY = Math.sin(angle) * distance;
 
-    noBtn.style.transition = "transform 0.3s ease";
-    noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
-});
+//     // Get button dimensions and current position
+//     const btnRect = noBtn.getBoundingClientRect();
+//     const btnWidth = btnRect.width;
+//     const btnHeight = btnRect.height;
+//     const noWrapper = noBtn.parentElement;
+//     const wrapperRect = noWrapper.getBoundingClientRect();
+
+//     // Calculate new position relative to wrapper
+//     const newX = moveX;
+//     const newY = moveY;
+
+//     // Clamp to keep button within wrapper's boundaries with padding
+//     const padding = 10;
+//     const maxX = window.innerWidth - wrapperRect.left - btnWidth - padding;
+//     const minX = -wrapperRect.left + padding;
+//     const maxY = window.innerHeight - wrapperRect.top - btnHeight - padding;
+//     const minY = -wrapperRect.top + padding;
+
+//     moveX = Math.max(minX, Math.min(newX, maxX));
+//     moveY = Math.max(minY, Math.min(newY, maxY));
+
+//     noBtn.style.transition = "transform 0.3s ease";
+//     noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+// });
 
 // Logic to make YES btn to grow
 
-// let yesScale = 1;
+let yesScale = 1;
 
-// yesBtn.style.position = "relative"
-// yesBtn.style.transformOrigin = "center center";
-// yesBtn.style.transition = "transform 0.3s ease";
+yesBtn.style.position = "relative"
+yesBtn.style.transformOrigin = "center center";
+yesBtn.style.transition = "transform 0.3s ease";
 
-// noBtn.addEventListener("click", () => {
-//     yesScale += 2;
+noBtn.addEventListener("click", () => {
+    yesScale += 2;
 
-//     if (yesBtn.style.position !== "fixed") {
-//         yesBtn.style.position = "fixed";
-//         yesBtn.style.top = "50%";
-//         yesBtn.style.left = "50%";
-//         yesBtn.style.transform = `translate(-50%, -50%) scale(${yesScale})`;
-//     }else{
-//         yesBtn.style.transform = `translate(-50%, -50%) scale(${yesScale})`;
-//     }
-// });
+    if (yesBtn.style.position !== "fixed") {
+        yesBtn.style.position = "fixed";
+        yesBtn.style.top = "50%";
+        yesBtn.style.left = "50%";
+        yesBtn.style.transform = `translate(-50%, -50%) scale(${yesScale})`;
+    }else{
+        yesBtn.style.transform = `translate(-50%, -50%) scale(${yesScale})`;
+    }
+});
 
 // YES is clicked
 
